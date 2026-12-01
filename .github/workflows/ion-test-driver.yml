@@ -20,6 +20,12 @@ jobs:
           ref: master
           path: ion-test-driver
 
+      - name: Set up Java for building ion-java
+        uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: 21
+
       - name: Set up python3 env
         run: python3 -m venv ion-test-driver/venv && . ion-test-driver/venv/bin/activate
 
