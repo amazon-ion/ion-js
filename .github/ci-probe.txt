@@ -1,0 +1,2 @@
+Temporary file used to trigger CI on a pull request.
+The pull request that adds it will be closed without merging.
