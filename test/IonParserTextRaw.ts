@@ -18,6 +18,7 @@ import { ParserTextRaw } from "../src/IonParserTextRaw";
 import { StringSpan } from "../src/IonSpan";
 import { SymbolToken } from "../src/IonSymbolToken";
 import { IonTypes } from "../src/IonTypes";
+import { loadAll, makeReader } from "../src/Ion";
 
 // a few notes/surprises:
 // - fieldNameType() always appears to return 9 (T_IDENTIFIER) when positioned on a field,
@@ -309,5 +310,74 @@ describe("IonParserTextRaw", () => {
     assert.deepEqual(p.annotations(), [new SymbolToken("r")]);
     assert.equal(p.next(), -1); // "EOF" (end of list)
     assert.deepEqual(p.annotations(), []);
+  });
+});
+
+describe("Timestamp numeric terminators", () => {
+  [
+    "2001TZ",
+    "2001T+inf",
+    "2001-01T10.00",
+    "(2001-01TZ+10)",
+    "(2001-01T.0.10)",
+    "2001-01Tnull.bool",
+    "2001T//comment",
+    "2001-01T/*comment*/",
+  ].forEach((text) => {
+    it("rejects text " + text, () => {
+      assert.throws(() => loadAll(text));
+    });
+
+    it("rejects UTF-8 " + text, () => {
+      assert.throws(() => loadAll(Buffer.from(text, "utf8")));
+    });
+  });
+
+  ["2001T", "2001-01T"].forEach((timestamp) => {
+    it(
+      "rejects an invalid stop on the first reader next for " + timestamp,
+      () => {
+        assert.throws(() => makeReader(timestamp + "Z").next());
+      }
+    );
+
+    [
+      "",
+      "{",
+      "}",
+      "[",
+      "]",
+      "(",
+      ")",
+      ",",
+      '"',
+      "'",
+      " ",
+      "\t",
+      "\n",
+      "\r",
+      "\v",
+      "\f",
+    ].forEach((stop) => {
+      it("preserves " + timestamp + " before " + JSON.stringify(stop), () => {
+        const reader = makeReader(timestamp + stop);
+        assert.equal(reader.next(), IonTypes.TIMESTAMP);
+        assert.equal(reader.timestampValue()!.toString(), timestamp);
+      });
+    });
+
+    it("preserves the following value after " + timestamp, () => {
+      const values = loadAll(timestamp + '"following"');
+      assert.equal(values.length, 2);
+      assert.equal(values[0].timestampValue()!.toString(), timestamp);
+      assert.equal(values[1].stringValue(), "following");
+    });
+  });
+
+  ["2001-01-01", "2001-01-01T", "2001-01-01T00:00Z"].forEach((timestamp) => {
+    it("preserves the existing day/time boundary for " + timestamp, () => {
+      assert.equal(makeReader(timestamp).next(), IonTypes.TIMESTAMP);
+      assert.throws(() => loadAll(timestamp + "Z"));
+    });
   });
 });

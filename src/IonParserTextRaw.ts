@@ -1111,6 +1111,9 @@ export class ParserTextRaw {
     this._start = this._in.position();
     let ch = this._readPastNDigits(4); // reads past year, throws on non digits.
     if (ch === CH_T) {
+      if (!isNumericTerminator(this._peek())) {
+        throw new Error("Illegal terminator after timestamp.");
+      }
       this._end = this._in.position();
       this._value_push(T_TIMESTAMP);
       return;
@@ -1120,6 +1123,9 @@ export class ParserTextRaw {
 
     ch = this._readPastNDigits(2); // reads past month, throws on non digits.
     if (ch === CH_T) {
+      if (!isNumericTerminator(this._peek())) {
+        throw new Error("Illegal terminator after timestamp.");
+      }
       this._end = this._in.position();
       this._value_push(T_TIMESTAMP);
       return;
