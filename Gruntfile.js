@@ -1,12 +1,12 @@
 /*
  * Copyright 2012 Amazon.com, Inc. or its affiliates. All Rights Reserved.
- * 
+ *
  * Licensed under the Apache License, Version 2.0 (the "License").
  * You may not use this file except in compliance with the License.
  * A copy of the License is located at
- *  
+ *
  *     http://www.apache.org/licenses/LICENSE-2.0
- *  
+ *
  * or in the "license" file accompanying this file. This file is distributed
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
@@ -26,14 +26,6 @@ module.exports = function(grunt) {
     },
     jshint: {
       files: []
-    },
-    /**
-     * Typescript document generator
-     */
-    typedoc: {
-      build: {
-        src: 'src/**/*'
-      }
     },
     ts: {
       'es6-es6': {
@@ -76,9 +68,9 @@ module.exports = function(grunt) {
         ]
       },
     },
-    babel: { 
-      options: { 
-        sourceMap: true, 
+    babel: {
+      options: {
+        sourceMap: true,
         presets: ['@babel/preset-env']
       },
       dist: {
@@ -101,12 +93,12 @@ module.exports = function(grunt) {
         src: [ "./dist/commonjs/es6/Ion.js" ],
         dest: './dist/browser/js/ion-bundle.js',
         options: {
-         browserifyOptions: { 
+         browserifyOptions: {
            standalone: 'ion', // add `ion` to global JS variable `window` in browsers
            debug: true,
          },
-        transform: [["babelify", 
-                     { 
+        transform: [["babelify",
+                     {
                        "presets": ["@babel/preset-env"], // Follows the browserslist from package.json
                        "plugins" : [["@babel/transform-runtime"],
                                     ["@babel/transform-object-assign"]]
@@ -117,12 +109,12 @@ module.exports = function(grunt) {
         src: [ "./dist/commonjs/es6/Ion.js" ],
         dest: './dist/browser/js/ion-bundle.js',
         options: {
-         browserifyOptions: { 
+         browserifyOptions: {
            standalone: 'ion', // add `ion` to global JS variable `window` in browsers
            debug: false,
          },
-        transform: [["babelify", 
-                     { 
+        transform: [["babelify",
+                     {
                        "presets": ["@babel/preset-env"], // Follows the browserslist from package.json
                        "plugins" : [["@babel/transform-runtime"],
                                     ["@babel/transform-object-assign"]]
@@ -145,6 +137,9 @@ module.exports = function(grunt) {
       // Uses the nyc configuration from package.json and the mocha settings from test/mocha.opts
       "mochaWithCoverage": {
         command: "npx nyc mocha --colors"
+      },
+      "typedoc": {
+        command: "npx typedoc " + grunt.file.expand("src/**/*").join(" ")
       }
     }
   });
@@ -158,12 +153,11 @@ module.exports = function(grunt) {
   grunt.loadNpmTasks('grunt-shell');
   grunt.loadNpmTasks('grunt-ts');
   grunt.loadNpmTasks('grunt-eslint');
-  grunt.loadNpmTasks('grunt-typedoc');
 
   // Copy tasks
   grunt.registerTask('copy:all', ['copy:bundle', 'copy:tutorial']);
 
-  // Build and Translation tasks 
+  // Build and Translation tasks
   grunt.registerTask('build:browser', ['build', 'browserify:prod', 'uglify']); // standalone for browser
   grunt.registerTask('trans:browser', ['browserify:prod', 'uglify']); // browserify (assumes 'build' was run)
   grunt.registerTask('build:es6', ['ts:es6-es6']);
@@ -185,13 +179,14 @@ module.exports = function(grunt) {
 
   // Documentation
   grunt.registerTask('nojekyll', 'Write an empty .nojekyll file to allow typedoc html output to be rendered',
-    function(){ 
+    function(){
       grunt.file.write('docs/.nojekyll', '');
     });
 
   grunt.registerTask('doc', ['typedoc']);
+  grunt.registerTask('typedoc', ['shell:typedoc']);
 
-  // release target used by Travis 
+  // release target used by Travis
   grunt.registerTask('release', ['test:coverage', 'build', 'typedoc', 'nojekyll']);
 
   // default for development
