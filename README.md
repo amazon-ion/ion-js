@@ -5,9 +5,9 @@ An implementation of [Amazon Ion](https://amazon-ion.github.io/ion-docs/) for Ja
 [![License](https://img.shields.io/hexpm/l/plug.svg)](https://github.com/amazon-ion/ion-js/blob/master/LICENSE)
 [![Documentation](https://img.shields.io/badge/docs-api-green.svg)](https://amazon-ion.github.io/ion-js/api/index.html)
 
-This package is tested with Node JS major versions **14**, **16**, and **18**.  While this library
-should be usable within browsers that support **ES5+**, please note that it is not currently being tested
-in any browser environments.
+This package is tested with Node JS major versions **14**, **16**, **18**, **20**, **22**, **24**,
+and **26**.  While this library should be usable within browsers that support **ES5+**, please note
+that it is not currently being tested in any browser environments.
 
 ## Getting Started
 

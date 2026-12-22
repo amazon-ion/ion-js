@@ -511,12 +511,13 @@ function skipOrTest(
 ): void {
   for (let path of paths) {
     let skipped = false;
+    let skipKey = path.replace(/\\/g, "/");
 
     if (path.endsWith(".md")) {
       skipped = true;
     } else {
       for (let skipList of skipLists) {
-        if (skipList[path]) {
+        if (skipList[skipKey]) {
           it.skip(path, () => {});
           skipped = true;
           break;

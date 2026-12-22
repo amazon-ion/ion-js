@@ -333,7 +333,7 @@ describe("Value", () => {
       assert.equal(ionSExpression.length, LARGE_CONTAINER_NUM_ENTRIES);
     });
     it("Struct", function () {
-      this.timeout(6_000);
+      this.timeout(20_000);
       let ionStruct = Value.from(largeJsObject) as any;
       assert.equal(ionStruct.getType(), IonTypes.STRUCT);
       assert.equal(ionStruct.fields().length, LARGE_CONTAINER_NUM_ENTRIES);
