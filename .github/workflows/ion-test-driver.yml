@@ -2,6 +2,9 @@ name: ion-test-driver
 
 on: [pull_request]
 
+permissions:
+  contents: read
+
 jobs:
   ion-test-driver:
     runs-on: ubuntu-latest

@@ -24,9 +24,6 @@ module.exports = function(grunt) {
                 ],
       'test-driver': ['test-driver/dist/']
     },
-    jshint: {
-      files: []
-    },
     ts: {
       'es6-es6': {
         tsconfig: 'tsconfig.es6.json'
@@ -146,7 +143,6 @@ module.exports = function(grunt) {
 
   grunt.loadNpmTasks('grunt-babel');
   grunt.loadNpmTasks('grunt-browserify');
-  grunt.loadNpmTasks('grunt-contrib-jshint');
   grunt.loadNpmTasks('grunt-contrib-clean');
   grunt.loadNpmTasks('grunt-contrib-copy');
   grunt.loadNpmTasks('grunt-contrib-uglify');
